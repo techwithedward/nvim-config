@@ -1,4 +1,4 @@
-local servers = { "lua_ls", "rust_analyzer" }
+local servers = { "lua_ls", "rust_analyzer", "taplo" }
 
 return {
   {
@@ -10,11 +10,19 @@ return {
     "mason-org/mason-lspconfig.nvim",
     lazy = false,
     dependencies = { "mason-org/mason.nvim" },
-    opts = { ensure_installed = servers },
+    opts = {
+      ensure_installed = servers,
+      -- Mason auto-enables every installed package that maps to an LSP config.
+      -- stylua is a formatter (handled by conform.nvim) and would otherwise
+      -- attach as a second, redundant LSP client on every Lua buffer.
+      automatic_enable = { exclude = { "stylua" } },
+    },
   },
   {
     "neovim/nvim-lspconfig",
-    event = { "BufReadPre", "BufNewFile" },
+    -- Register server configs during startup so :checkhealth sees them and
+    -- buffers opened from the command line (`nvim file.lua`) attach reliably.
+    lazy = false,
     dependencies = {
       "mason-org/mason.nvim",
       "mason-org/mason-lspconfig.nvim",
@@ -48,7 +56,8 @@ return {
       vim.lsp.enable(servers)
 
       vim.diagnostic.config({
-        virtual_text = { spacing = 2, prefix = "●" },
+        -- tiny-inline-diagnostic.nvim renders the inline messages instead.
+        virtual_text = false,
         signs = {
           text = {
             [vim.diagnostic.severity.ERROR] = "✖",

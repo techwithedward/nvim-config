@@ -10,7 +10,9 @@ return {
     size = 20,
     direction = "horizontal",
     shade_terminals = true,
-    float_opts = { border = "curvy" },
+    -- Toggleterm uses its own "curved" preset; "curvy" is invalid for
+    -- nvim_open_win and raises `Invalid 'border': 'curvy'`.
+    float_opts = { border = "curved" },
   },
   config = function(_, opts)
     require("toggleterm").setup(opts)

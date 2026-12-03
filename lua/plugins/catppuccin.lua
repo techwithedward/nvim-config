@@ -19,6 +19,10 @@ return {
         float = { transparent = dark, solid = false },
         show_end_of_buffer = false,
         term_colors = true,
+        -- Catppuccin's auto-detection calls vim.pack.get(), which creates an
+        -- empty site/pack dir and makes :checkhealth warn. Everything we use
+        -- is listed explicitly below instead.
+        auto_integrations = false,
         integrations = {
           aerial = true,
           cmp = true,
@@ -26,7 +30,9 @@ return {
           dap_ui = true,
           flash = true,
           gitsigns = true,
+          grug_far = true,
           lsp_trouble = true,
+          render_markdown = true,
           nvimtree = true,
           neotree = true,
           notify = true,
@@ -35,6 +41,7 @@ return {
           which_key = true,
           mason = true,
           native_lsp = { enabled = true },
+          nvim_surround = true,
         },
       })
       vim.cmd.colorscheme("catppuccin")

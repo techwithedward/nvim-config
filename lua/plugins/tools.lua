@@ -9,6 +9,8 @@ return {
       "selene",
       "shfmt",
       "taplo",
+      "prettier",
+      "markdownlint-cli2",
     },
     auto_update = false,
     start_delay = 3000,

@@ -22,7 +22,14 @@ return {
   config = function()
     local dap = require("dap")
 
-    require("mason-nvim-dap").setup({ ensure_installed = { "codelldb" } })
+    require("mason-nvim-dap").setup({
+      ensure_installed = { "codelldb" },
+      -- Without a handler only the package is installed; the adapter and its
+      -- launch/attach configurations are never registered with nvim-dap.
+      handlers = {
+        function(config) require("mason-nvim-dap.automatic_setup")(config) end,
+      },
+    })
 
     require("nvim-dap-virtual-text").setup({
       commented = true,
@@ -32,15 +39,9 @@ return {
     local dapui = require("dapui")
     dapui.setup()
 
-    dap.listeners.after.event_initialized["dapui_config"] = function()
-      dapui.open()
-    end
-    dap.listeners.before.event_terminated["dapui_config"] = function()
-      dapui.close()
-    end
-    dap.listeners.before.event_exited["dapui_config"] = function()
-      dapui.close()
-    end
+    dap.listeners.after.event_initialized["dapui_config"] = function() dapui.open() end
+    dap.listeners.before.event_terminated["dapui_config"] = function() dapui.close() end
+    dap.listeners.before.event_exited["dapui_config"] = function() dapui.close() end
 
     -- Lua debugging through osv: launch the server with <leader>dl in the
     -- debuggee, then attach from another Neovim instance with <F5>.

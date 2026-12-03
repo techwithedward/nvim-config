@@ -5,17 +5,19 @@ return {
     opts = {
       preset = "modern",
       spec = {
+        { "<leader>b", group = "bufferline" },
         { "<leader>c", group = "code" },
         { "<leader>d", group = "debug" },
         { "<leader>e", group = "explorer" },
         { "<leader>f", group = "find" },
         { "<leader>g", group = "git" },
         { "<leader>h", group = "hunks" },
+        { "<leader>r", group = "replace" },
         { "<leader>s", group = "session" },
         { "<leader>t", group = "terminal / toggle" },
         { "<leader>u", group = "ui" },
         { "<leader>w", group = "buffer / write" },
-        { "<leader>x", group = "diagnostics" },
+        { "<leader>x", group = "diagnostics / todos" },
       },
     },
     keys = {

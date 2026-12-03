@@ -24,8 +24,12 @@ vim.opt.rtp:prepend(lazypath)
 require("options")
 require("keymaps")
 require("autocmds")
+require("highlights")
 
 require("lazy").setup("plugins", {
   change_detection = { notify = false },
+  -- No plugin in this config needs LuaRocks. Leaving the default enabled made
+  -- :checkhealth try (and fail) to bootstrap hererocks/luarocks.
+  rocks = { enabled = false },
   ui = { border = "rounded" },
 })
