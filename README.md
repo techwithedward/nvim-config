@@ -123,11 +123,13 @@ maximized).
 Shell and terminal configs are tracked in this repo and symlinked into your
 home directory, so editing them in place updates the tracked copies:
 
-| Live path                 | Tracked copy             |
-| ------------------------- | ------------------------ |
-| `~/.zshrc`                | `dotfiles/zshrc`         |
-| `~/.tmux.conf`            | `dotfiles/tmux.conf`     |
-| `~/.config/starship.toml` | `dotfiles/starship.toml` |
+| Live path                  | Tracked copy             |
+| -------------------------- | ------------------------ |
+| `~/.zshrc`                 | `dotfiles/zshrc`         |
+| `~/.zshenv`                | `dotfiles/zshenv`        |
+| `~/.config/zsh/devops.zsh` | `dotfiles/devops.zsh`    |
+| `~/.tmux.conf`             | `dotfiles/tmux.conf`     |
+| `~/.config/starship.toml`  | `dotfiles/starship.toml` |
 
 If you move or re-clone the repo, recreate the links with:
 
