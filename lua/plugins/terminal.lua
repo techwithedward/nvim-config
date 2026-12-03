@@ -1,6 +1,8 @@
 return {
   "akinsho/toggleterm.nvim",
   version = "*",
+  -- Load on demand for both the keymaps and the :ToggleTerm command.
+  cmd = "ToggleTerm",
   keys = {
     { "<C-\\>", "<cmd>ToggleTerm<CR>", desc = "Toggle terminal" },
     { "<leader>tt", "<cmd>ToggleTerm direction=float<CR>", desc = "Floating terminal" },
@@ -25,8 +27,6 @@ return {
       close_on_exit = true,
     })
 
-    function _G._lazygit_toggle()
-      lazygit:toggle()
-    end
+    function _G._lazygit_toggle() lazygit:toggle() end
   end,
 }

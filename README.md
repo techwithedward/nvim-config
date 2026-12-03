@@ -82,6 +82,9 @@ maximized).
 - Plugins and tools are installed automatically. Check with `:Lazy` and `:Mason`.
 - `ripgrep` is detected automatically (currently `/usr/bin/rg`). If it is ever
   missing, `bin/vimgrep` is used as a fallback for Telescope's live grep.
+- Neovim's `:terminal`, both toggleterm layouts, and `:!`/`system()` shell
+  commands use `zsh` when it is on `PATH`; otherwise the default shell is kept.
+  Press `<C-\>` or `<leader>tt` to open a terminal.
 - To debug Lua code: run `<leader>dl` in the Neovim instance running the code,
   open the source in another Neovim instance, set a breakpoint with `<F9>`, and
   press `<F5>` to attach.

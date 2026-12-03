@@ -76,6 +76,11 @@ opt.fillchars = { eob = " " }
 opt.list = true
 opt.listchars = { tab = "» ", trail = "·", nbsp = "␣", extends = "›", precedes = "‹" }
 
+-- Use zsh for :terminal, toggleterm, and shell commands when it is available.
+-- toggleterm reads `vim.o.shell`, so this covers both terminal kinds.
+local zsh = vim.fn.exepath("zsh")
+if zsh ~= "" then opt.shell = zsh end
+
 -- Treesitter-backed folding (parser-aware setup lives in lua/autocmds.lua)
 opt.foldmethod = "expr"
 opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
