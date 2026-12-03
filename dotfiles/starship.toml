@@ -1,0 +1,66 @@
+add_newline = true
+command_timeout = 800
+# Two-line prompt: directory/git context on the first line, ❯ on the next.
+format = """
+$username$hostname$directory$git_branch$git_status$python$nodejs$golang$rust$java$terraform$kubernetes$docker_context$aws$cmd_duration
+$character"""
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol   = "[❯](bold red)"
+
+[directory]
+# Show only the current directory name (e.g. "Workspaces"), not the full path.
+truncation_length = 1
+truncate_to_repo = false
+style = "bold cyan"
+
+[git_branch]
+symbol = " "
+style = "bold purple"
+
+[git_status]
+style = "bold yellow"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[cmd_duration]
+min_time = 2000
+format = "[ $duration](yellow) "
+
+[username]
+show_always = false
+format = "[$user]($style)@"
+
+[hostname]
+ssh_only = true
+format = "[$hostname]($style) "
+
+[kubernetes]
+disabled = false
+symbol = "☸ "
+format = '[$symbol$context( \($namespace\))]($style) '
+style = "bold blue"
+
+[terraform]
+format = "[ $workspace]($style) "
+
+[docker_context]
+format = "[ $context](blue) "
+only_with_files = true
+
+[python]
+symbol = " "
+format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+
+[nodejs]
+symbol = " "
+
+[golang]
+symbol = " "
+
+[rust]
+symbol = " "
+
+[aws]
+symbol = "  "
+format = '[$symbol($profile )(\($region\) )]($style)'
